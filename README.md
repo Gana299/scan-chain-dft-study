@@ -33,9 +33,32 @@ python3 scripts/scan_flow.py compare               # expected vs observed + faul
 Paste the output of the `compare` step here, for example:
 
 ```
-<paste your terminal output>
-```
+[fault-free] pattern 11110  expected dout=0 state=1100  observed dout=0 state=1100  OK 
+[fault-free] pattern 00101  expected dout=0 state=1100  observed dout=0 state=1100  OK 
+[fault-free] pattern 10111  expected dout=1 state=1011  observed dout=1 state=1011  OK 
+[fault-free] pattern 10010  expected dout=1 state=1101  observed dout=1 state=1101  OK 
+[fault-free] pattern 01001  expected dout=1 state=0101  observed dout=1 state=0101  OK 
+[fault-free] pattern 00110  expected dout=1 state=1100  observed dout=1 state=1100  OK 
+[fault-free] pattern 11101  expected dout=1 state=1110  observed dout=1 state=1110  OK 
+[fault-free] pattern 01101  expected dout=1 state=1101  observed dout=1 state=1101  OK 
+Fault-free scan chain: PASS
 
+fault net   stuck  detected by pattern(s)                                  model agrees
+1     d0    SA0    10111,10010,01001,01101                                 yes
+2     d0    SA1    11110,00101,00110,11101                                 yes
+3     d1    SA0    10111,11101                                             yes
+4     d1    SA1    11110,00101,10010,01001,00110,01101                     yes
+5     d2    SA0    11110,00101,10010,01001,00110,11101,01101               yes
+6     d2    SA1    10111                                                   yes
+7     d3    SA0    11110,00101,10111,10010,00110,11101,01101               yes
+8     d3    SA1    01001                                                   yes
+9     dout  SA0    10111,10010,01001,00110,11101,01101                     yes
+10    dout  SA1    11110,00101                                             yes
+
+Stuck-at fault coverage: 10/10 = 100.0%
+
+```
+![scan waveform](scan_waveform.png)
 ## Notes / limitations
 - Educational study on a tiny design; no commercial ATPG or scan-insertion tool was used (the scan flops were inserted by hand).
 - Fault model is stuck-at only, on a hand-picked set of nets.
