@@ -30,7 +30,7 @@ python3 scripts/scan_flow.py compare               # expected vs observed + faul
 (On Windows use `python` instead of `python3` if needed.)
 
 ## Results
-Paste the output of the `compare` step here, for example:
+"Output of the compare step:"
 
 ```
 [fault-free] pattern 11110  expected dout=0 state=1100  observed dout=0 state=1100  OK 
